@@ -25,12 +25,14 @@ stateDiagram-v2
         Active --> Active : Допустиме оновлення активного статусу
     }
 
-    [*] --> ClaimSubmitted
+    [*] --> Draft
 
     state "Життєвий цикл страхової заяви" as ClaimLifecycle {
+        Draft --> ClaimSubmitted : Поліс активний
+        Draft --> ClaimRejected : Поліс неактивний
         ClaimSubmitted --> ClaimRejected : Поліс неактивний
         ClaimSubmitted --> Assessing : Поліс активний
-        Assessing --> ZeroDamage : Сума збитку дорівнює нулю
+        Assessing --> ZeroDamage : Сума збитку нульова або від’ємна
         Assessing --> Approved : Сума збитку додатна
         ZeroDamage --> NoPayment : Виплату не нараховувати
         Approved --> PaymentAccrued : Нарахувати виплату

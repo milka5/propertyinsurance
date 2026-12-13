@@ -12,37 +12,77 @@ sequenceDiagram
     participant claim as Claim
     participant damage as DamageAssessment
 
-    customer->>property: Зареєструвати майно
-    customer->>application: submit(майно)
+    customer->>property: Створити майно
+    customer->>customer: createInsuranceApplication(property)
+    customer->>application: Створити заявку для майна
+    customer->>application: submit()
     application->>property: isValid()
     alt Майно недійсне
         application-->>customer: Відхилити заявку
     else Майно дійсне
-        application-->>agent: Передати заявку
+        application-->>customer: Статус Submitted
+        customer->>agent: calculatePremium(application)
+        agent->>application: markUnderReview()
         agent->>expert: assessProperty(property)
         expert->>assessment: create(property)
-        assessment-->>agent: Передати оцінку вартості
-        agent->>application: Розрахувати тариф
-        agent->>policy: createPolicy(application)
-        policy-->>customer: Активувати договір
+        expert->>assessment: evaluate()
+        assessment-->>expert: Сума оцінки майна
+        expert-->>agent: Повернути PropertyAssessment
+        agent->>application: markAssessed()
+        agent->>application: markPremiumCalculated()
+        agent->>agent: createPolicy(application)
+        agent->>application: Перевірити PremiumCalculated
+        alt Тариф ще не розрахований
+            agent-->>customer: Договір не створювати
+        else Тариф розрахований
+            agent->>policy: Створити поліс
+            agent->>policy: activate()
+            policy->>application: Перевірити PremiumCalculated
+            policy->>customer: addPolicy(policy)
+            agent->>application: accept()
+            policy-->>customer: Повідомити про активацію
+        end
     end
 
     Note over claim,damage: Обробка страхового випадку
-    customer->>claim: submit(policy, description)
+    customer->>customer: submitClaim(policy, description, damageAmount)
+    customer->>claim: Створити Claim
+    customer->>claim: submit()
     claim->>policy: Перевірити активний статус
     alt Поліс неактивний
         claim-->>customer: Відмовити в прийнятті заяви
     else Поліс активний
-        claim->>expert: assessDamage(claim)
-        expert->>damage: evaluate()
-        damage-->>claim: Повідомити суму збитку
-        alt Сума збитку дорівнює нулю
-            claim-->>customer: Нарахування не проводити
-        else Сума збитку додатна
-            claim->>agent: Схвалити нарахування
-            agent->>payment: calculateAmount()
-            agent->>simulator: simulatePayment(payment)
-            simulator-->>payment: Позначити консольну симуляцію
-            payment-->>customer: Повідомити суму
+        claim-->>customer: Статус ClaimSubmitted
+        customer->>agent: processPayment(claim)
+        agent->>claim: getPolicy()
+        agent->>policy: isActive()
+        alt Поліс більше не активний
+            agent-->>customer: Виплату не оформлювати
+        else Поліс активний
+            agent->>claim: Перевірити ClaimSubmitted
+            alt Заяву ще не подано
+                agent-->>customer: Виплату не оформлювати
+            else Заяву подано
+                agent->>expert: assessDamage(claim)
+                expert->>claim: markAssessing()
+                expert->>damage: create(claim)
+                expert->>damage: evaluate()
+                damage-->>expert: Повернути суму збитку
+                expert-->>agent: Повернути DamageAssessment
+                alt Сума збитку нульова або від’ємна
+                    agent->>claim: markZeroDamage()
+                    agent->>claim: markNoPayment()
+                    claim-->>customer: Нарахування не проводити
+                else Сума збитку додатна
+                    agent->>claim: approve()
+                    agent->>payment: Створити виплату
+                    agent->>payment: calculateAmount()
+                    agent->>simulator: simulatePayment(payment)
+                    simulator->>payment: markSimulated()
+                    simulator-->>agent: Консольну симуляцію виконано
+                    agent->>claim: markPaymentAccrued()
+                    agent-->>customer: Повідомити нараховану суму
+                end
+            end
         end
     end

@@ -4,25 +4,46 @@ classDiagram
     class Customer {
         -String id
         -String contactDetails
-        +Customer(id, contactDetails)
+        -List~Property~ properties
+        -List~InsuranceApplication~ applications
+        -List~Claim~ claims
+        -List~InsurancePolicy~ policies
+        +Customer(id: String, contactDetails: String)
+        +getId() String
+        +getContactDetails() String
         +createInsuranceApplication(property: Property) InsuranceApplication
-        +submitClaim(policy: InsurancePolicy, description) Claim
+        +submitClaim(policy: InsurancePolicy, description: String) Claim
+        +submitClaim(policy: InsurancePolicy, description: String, damageAmount: double) Claim
         +viewActivePolicies() List~InsurancePolicy~
+        +addPolicy(policy: InsurancePolicy) void
+        +getApplications() List~InsuranceApplication~
     }
 
     class Property {
         -String id
         -String description
         -double declaredValue
-        +Property(id, description, declaredValue)
+        +Property(id: String, description: String, declaredValue: double)
+        +getId() String
+        +getDescription() String
+        +getDeclaredValue() double
         +isValid() boolean
     }
 
     class InsuranceApplication {
         -String status
+        -Customer customer
+        -Property property
         +InsuranceApplication(customer: Customer, property: Property)
         +submit() void
         +reject() void
+        +markUnderReview() void
+        +markAssessed() void
+        +markPremiumCalculated() void
+        +accept() void
+        +getStatus() String
+        +getCustomer() Customer
+        +getProperty() Property
     }
 
     class InsuranceAgent {
@@ -31,7 +52,7 @@ classDiagram
         +calculatePremium(application: InsuranceApplication) double
         +createPolicy(application: InsuranceApplication) InsurancePolicy
         +processPayment(claim: Claim) Payment
-        +updatePolicyStatus(policy: InsurancePolicy, status) boolean
+        +updatePolicyStatus(policy: InsurancePolicy, status: String) boolean
     }
 
     class PropertyExpert {
@@ -44,6 +65,9 @@ classDiagram
         -String id
         -double amount
         +Assessment(id)
+        +getId() String
+        +getAmount() double
+        #setAmount(amount: double) void
         +evaluate()* double
     }
     <<abstract>> Assessment
@@ -51,38 +75,66 @@ classDiagram
     class PropertyAssessment {
         -Property property
         +PropertyAssessment(property: Property)
+        +getProperty() Property
         +evaluate() double
     }
 
     class InsurancePolicy {
         -String policyNumber
         -String status
-        +InsurancePolicy(policyNumber, customer: Customer)
+        -Customer customer
+        -InsuranceApplication application
+        +InsurancePolicy(policyNumber: String, customer: Customer)
+        +InsurancePolicy(policyNumber: String, customer: Customer, application: InsuranceApplication)
         +activate() void
         +updateStatus(status) boolean
+        +getPolicyNumber() String
+        +isActive() boolean
+        +getStatus() String
+        +getCustomer() Customer
     }
 
     class Claim {
         -String description
         -String status
-        +Claim(policy: InsurancePolicy, description)
+        -InsurancePolicy policy
+        -double damageAmount
+        +Claim(policy: InsurancePolicy, description: String)
+        +Claim(policy: InsurancePolicy, description: String, damageAmount: double)
         +submit() void
         +approve() void
+        +markAssessing() void
+        +markZeroDamage() void
+        +markNoPayment() void
+        +markPaymentAccrued() void
+        +getDescription() String
+        +getStatus() String
+        +getPolicy() InsurancePolicy
+        +getDamageAmount() double
+        +setDamageAmount(damageAmount: double) void
     }
 
     class DamageAssessment {
         -Claim claim
         -double damageAmount
         +DamageAssessment(claim: Claim)
+        +getClaim() Claim
         +evaluate() double
+        +getDamageAmount() double
     }
 
     class Payment {
+        -Claim claim
+        -InsurancePolicy policy
         -double amount
         -String status
-        +Payment(claim: Claim, policy: InsurancePolicy, amount)
+        +Payment(claim: Claim, policy: InsurancePolicy, amount: double)
         +calculateAmount() double <<final>>
         +markSimulated() void
+        +getAmount() double
+        +getStatus() String
+        +getClaim() Claim
+        +getPolicy() InsurancePolicy
     }
 
     class OperationSimulator
@@ -92,6 +144,10 @@ classDiagram
     class ConsoleOperationSimulator {
         +ConsoleOperationSimulator()
         +simulatePayment(payment: Payment) void
+    }
+
+    class PropertyInsuranceApp {
+        +main(args: String[]) void
     }
 
     Customer "1" o-- "many" Property : володіє
