@@ -8,7 +8,10 @@ out/
 *.class
 *.jar
 target/
+data/
 build/
+dist/
+node_modules/
 .gradle/
 *.log
 .env*
