@@ -23,11 +23,52 @@ classDiagram
         -String id
         -String description
         -double declaredValue
-        +Property(id: String, description: String, declaredValue: double)
+        -PropertyPersistence persistence
+        +Property(persistence: PropertyPersistence)
+        +initialize(id: String, description: String, declaredValue: double) void
         +getId() String
         +getDescription() String
         +getDeclaredValue() double
         +isValid() boolean
+        +save() void
+        +findAll() List~PropertyRecord~
+    }
+
+    class PropertyPersistence {
+        <<interface>>
+        +save(property: Property) void
+        +findAll() List~PropertyRecord~
+        +create(property: Property) CreateResult
+        +update(id: String, description: String, declaredValue: double) UpdateResult
+        +delete(id: String) DeleteResult
+    }
+
+    class PropertyRecord {
+        <<record>>
+        +String id
+        +String description
+        +double declaredValue
+    }
+
+    class SqlitePropertyPersistence {
+        -Provider~Connection~ connectionProvider
+        +save(property: Property) void
+        +findAll() List~PropertyRecord~
+        +create(property: Property) CreateResult
+        +update(id: String, description: String, declaredValue: double) UpdateResult
+        +delete(id: String) DeleteResult
+    }
+
+    class PersistenceModule {
+        -Path databasePath
+        +PersistenceModule()
+        +PersistenceModule(databasePath: Path)
+        #configure() void
+        ~provideConnection() Connection
+    }
+
+    class HtmlPropertyPageGenerator {
+        +generate(properties: List~PropertyRecord~, outputPath: Path) void
     }
 
     class InsuranceApplication {
@@ -147,7 +188,39 @@ classDiagram
     }
 
     class PropertyInsuranceApp {
-        +main(args: String[]) void
+        +main(args: String[]) void <<static>>
+        ~run(databasePath: Path, htmlPath: Path) void <<static>>
+    }
+
+    class PropertyController {
+        -PropertyPersistence persistence
+        +PropertyController(persistence: PropertyPersistence)
+        +findAll() Result
+        +create(property: Property) Result
+        +update(id: String, description: String, declaredValue: double) Result
+        +delete(id: String) Result
+    }
+
+    class PropertyView {
+        +from(result: PropertyController.Result) HttpResponse
+    }
+
+    class WebServer {
+        <<interface>>
+        +start() void
+        +stop() void
+    }
+
+    class JavalinPropertyWebServer {
+        -PropertyController controller
+        -PropertyView view
+        -Javalin javalin
+        +start() void
+        +stop() void
+    }
+
+    class WebServerModule {
+        #configure() void
     }
 
     Customer "1" o-- "many" Property : володіє
@@ -167,6 +240,24 @@ classDiagram
     PropertyExpert --> Claim : оцінює збитки
     PropertyExpert --> PropertyAssessment : створює
     PropertyExpert --> DamageAssessment : створює
+    Property ..> PropertyPersistence : впроваджено через конструктор
+    PropertyPersistence <|.. SqlitePropertyPersistence : реалізує
+    PersistenceModule ..> PropertyPersistence : прив'язує до реалізації
+    PersistenceModule ..> SqlitePropertyPersistence : зв'язує
+    PersistenceModule ..> Connection : надає локальне з'єднання
+    SqlitePropertyPersistence ..> Connection : JDBC
+    SqlitePropertyPersistence ..> PropertyRecord : повертає
+    HtmlPropertyPageGenerator ..> PropertyRecord : формує таблицю
+    PropertyInsuranceApp ..> PersistenceModule : створює Injector
+    PropertyInsuranceApp ..> WebServerModule : створює Injector
+    PropertyInsuranceApp ..> WebServer : запускає
+    WebServerModule ..> WebServer : прив'язує до Javalin
+    WebServer <|.. JavalinPropertyWebServer : реалізує
+    JavalinPropertyWebServer --> PropertyController : передає запити
+    JavalinPropertyWebServer --> PropertyView : передає відповіді
+    PropertyController --> PropertyPersistence : оркеструє
+    PropertyController --> PropertyView : передає предметний результат
+    PropertyInsuranceApp ..> HtmlPropertyPageGenerator : генерує сторінку
     InsuranceAgent --> InsuranceApplication : опрацьовує
     InsuranceAgent --> InsurancePolicy : оновлює
     InsuranceAgent --> Claim : схвалює

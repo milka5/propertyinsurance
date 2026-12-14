@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страхування майна</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Майно</h1>
+    <form id="property-form" class="property-form">
+      <label>Ідентифікатор
+        <input id="property-id" name="id" required autocomplete="off">
+      </label>
+      <label>Опис
+        <input id="property-description" name="description" required>
+      </label>
+      <label>Оголошена вартість
+        <input id="property-value" name="declaredValue" type="number" min="0.000001" step="any" required>
+      </label>
+      <button type="submit">Зберегти</button>
+      <button type="button" id="cancel-edit" hidden>Скасувати виправлення</button>
+    </form>
+    <p id="message" role="status"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Ідентифікатор</th>
+          <th>Опис</th>
+          <th>Оголошена вартість</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+      <tbody id="properties-body"></tbody>
+    </table>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
