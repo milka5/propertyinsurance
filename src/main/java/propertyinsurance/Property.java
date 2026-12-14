@@ -16,8 +16,8 @@ public class Property {
     }
 
     public void initialize(String id, String description, double declaredValue) {
-        this.id = id;
-        this.description = description;
+        this.id = id == null ? null : id.trim();
+        this.description = description == null ? null : description.trim();
         this.declaredValue = declaredValue;
     }
 
@@ -38,6 +38,7 @@ public class Property {
                 && !id.trim().isEmpty()
                 && description != null
                 && !description.trim().isEmpty()
+                && Double.isFinite(declaredValue)
                 && declaredValue > 0;
     }
 

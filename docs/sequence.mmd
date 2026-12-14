@@ -1,135 +1,80 @@
 sequenceDiagram
     autonumber
-    actor customer as Customer
+    actor client as Клієнт браузера
     participant app as PropertyInsuranceApp
-    participant module as PersistenceModule
-    participant injector as Guice Injector
+    participant guice as Guice Injector
+    participant web as JavalinPropertyWebServer
+    participant controller as PropertyController
+    participant model as Property
+    participant view as PropertyView
     participant persistence as PropertyPersistence
-    participant application as InsuranceApplication
-    participant property as Property
     participant sqlite as SqlitePropertyPersistence
     participant database as SQLite
-    participant html as HtmlPropertyPageGenerator
-    participant expert as PropertyExpert
-    participant assessment as PropertyAssessment
-    participant agent as InsuranceAgent
-    participant policy as InsurancePolicy
-    participant simulator as OperationSimulator
-    participant payment as Payment
-    participant claim as Claim
-    participant damage as DamageAssessment
 
-    app->>module: Створити модуль з target/propertyinsurance.db
-    app->>injector: Guice.createInjector(module)
-    injector->>module: bind(PropertyPersistence, SqlitePropertyPersistence)
-    app->>injector: getInstance(Property)
-    injector->>property: Створити Property з контрактом
-    injector->>persistence: Впровадити SqlitePropertyPersistence
-    app->>property: initialize(id, опис, оголошена вартість)
-    Note over app,agent: Далі наявні сценарії страхування виконуються без змін
-    customer->>customer: createInsuranceApplication(property)
-    customer->>application: Створити заявку для майна
-    customer->>application: submit()
-    application->>property: isValid()
-    alt Майно недійсне
-        application-->>customer: Відхилити заявку
-    else Майно дійсне
-        application-->>customer: Статус Submitted
-        customer->>agent: calculatePremium(application)
-        agent->>application: markUnderReview()
-        agent->>expert: assessProperty(property)
-        expert->>assessment: create(property)
-        expert->>assessment: evaluate()
-        assessment-->>expert: Сума оцінки майна
-        expert-->>agent: Повернути PropertyAssessment
-        agent->>application: markAssessed()
-        agent->>application: markPremiumCalculated()
-        agent->>agent: createPolicy(application)
-        agent->>application: Перевірити PremiumCalculated
-        alt Тариф ще не розрахований
-            agent-->>customer: Договір не створювати
-        else Тариф розрахований
-            agent->>policy: Створити поліс
-            agent->>policy: activate()
-            policy->>application: Перевірити PremiumCalculated
-            policy->>customer: addPolicy(policy)
-            agent->>application: accept()
-            policy-->>customer: Повідомити про активацію
-        end
+    app->>guice: Створити PersistenceModule і WebServerModule
+    guice-->>app: Injector
+    app->>web: start()
+    web-->>client: Слухати порт 8080
+    client->>web: GET / або GET /api/propertyinsurance
+    alt Статична сторінка
+        web-->>client: index.html, styles.css, app.js
+    else Читання майна
+        web->>controller: findAll()
+        controller->>persistence: findAll()
+        persistence->>sqlite: SELECT ... ORDER BY id ASC
+        sqlite->>database: Read
+        database-->>sqlite: Записи або порожній список
+        sqlite-->>persistence: List<PropertyRecord>
+        persistence-->>controller: Result
+        controller-->>view: success/ошибка сховища
+        view-->>web: 200 або 500 і JSON
+        web-->>client: Відповідь
     end
 
-    Note over claim,damage: Обробка страхового випадку
-    customer->>customer: submitClaim(policy, description, damageAmount)
-    customer->>claim: Створити Claim
-    customer->>claim: submit()
-    claim->>policy: Перевірити активний статус
-    alt Поліс неактивний
-        claim-->>customer: Відмовити в прийнятті заяви
-    else Поліс активний
-        claim-->>customer: Статус ClaimSubmitted
-        customer->>agent: processPayment(claim)
-        agent->>claim: getPolicy()
-        agent->>policy: isActive()
-        alt Поліс більше не активний
-            agent-->>customer: Виплату не оформлювати
-        else Поліс активний
-            agent->>claim: Перевірити ClaimSubmitted
-            alt Заяву ще не подано
-                agent-->>customer: Виплату не оформлювати
-            else Заяву подано
-                agent->>expert: assessDamage(claim)
-                expert->>claim: markAssessing()
-                expert->>damage: create(claim)
-                expert->>damage: evaluate()
-                damage-->>expert: Повернути суму збитку
-                expert-->>agent: Повернути DamageAssessment
-                alt Сума збитку нульова або від’ємна
-                    agent->>claim: markZeroDamage()
-                    agent->>claim: markNoPayment()
-                    claim-->>customer: Нарахування не проводити
-                else Сума збитку додатна
-                    agent->>claim: approve()
-                    agent->>payment: Створити виплату
-                    agent->>payment: calculateAmount()
-                    agent->>simulator: simulatePayment(payment)
-                    simulator->>payment: markSimulated()
-                    simulator-->>agent: Консольну симуляцію виконано
-                    agent->>claim: markPaymentAccrued()
-                    agent-->>customer: Повідомити нараховану суму
-                end
-            end
-        end
+    client->>web: POST /api/propertyinsurance
+    web->>model: Створити та перевірити Property
+    model-->>web: isValid()
+    web->>controller: create(Property)
+    controller->>persistence: create(Property)
+    persistence->>sqlite: INSERT
+    alt Повторний id
+        sqlite-->>persistence: Primary key conflict
+        persistence-->>controller: DUPLICATE
+        controller-->>view: DUPLICATE
+        view-->>web: 409 і JSON
+    else Успіх
+        sqlite->>database: INSERT
+        persistence-->>controller: CREATED
+        controller-->>view: CREATED
+        view-->>web: 201 і JSON
     end
+    web-->>client: Відповідь
 
-    Note over app,sqlite: Після завершення наявних сценаріїв
-    app->>property: isValid()
-    alt Майно валідне
-        app->>property: save()
-        property->>persistence: save(property)
-        persistence->>sqlite: Виконати save(property)
-        sqlite->>module: Отримати Connection
-        module->>database: Відкрити target/propertyinsurance.db
-        database-->>module: Connection
-        module-->>sqlite: Connection
-        sqlite->>database: CREATE TABLE IF NOT EXISTS
-        sqlite->>database: INSERT ... ON CONFLICT(id) DO UPDATE
-        database-->>sqlite: Запис збережено
-        sqlite->>database: Закрити Connection
-        app->>property: findAll()
-        property->>persistence: findAll()
-        persistence->>sqlite: Виконати findAll()
-        sqlite->>module: Отримати нове Connection
-        module->>database: Відкрити SQLite
-        database-->>module: Connection
-        module-->>sqlite: Connection
-        sqlite->>database: CREATE TABLE IF NOT EXISTS
-        sqlite->>database: SELECT ... ORDER BY id ASC
-        database-->>sqlite: Відсортовані записи
-        sqlite->>database: Закрити Connection
-        sqlite-->>property: List<PropertyRecord>
-        property-->>app: Збережені записи
-        app->>html: generate(records, target/propertyinsurance.html)
-        html-->>app: HTML сформовано
-    else Майно невалідне
-        app-->>app: Не викликати save()
+    client->>web: PUT/PATCH /api/propertyinsurance/{id}
+    web->>controller: update(id, description, declaredValue)
+    controller->>model: Перевірити атрикти майна
+    controller->>persistence: update(id, description, declaredValue)
+    persistence->>sqlite: UPDATE description, declaredValue WHERE id
+    sqlite->>database: UPDATE
+    alt Запис відсутній
+        sqlite-->>persistence: NOT_FOUND
+        view-->>web: 404 і JSON
+    else Успіх
+        sqlite-->>persistence: UPDATED
+        view-->>web: 200 і JSON
     end
+    web-->>client: Відповідь
+
+    client->>web: DELETE /api/propertyinsurance/{id}
+    web->>controller: delete(id)
+    controller->>persistence: delete(id)
+    persistence->>sqlite: DELETE WHERE id
+    sqlite->>database: DELETE
+    alt Видалено
+        sqlite-->>persistence: DELETED
+        view-->>web: 204
+    else Запис відсутній
+        sqlite-->>persistence: NOT_FOUND
+        view-->>web: 404 і JSON
+    end
+    web-->>client: Відповідь

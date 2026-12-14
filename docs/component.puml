@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+actor "Клієнт браузера" as Client
+
+package "Локальний Maven-застосунок" {
+  component "Статична сторінка\nHTML/CSS/JavaScript" as UI
+  component "Javalin-адаптер\nJavalinPropertyWebServer" as Web
+  component "PropertyController\nMVC-контролер" as Controller
+  component "PropertyView\nформування HTTP/JSON" as View
+  component "Property\nпредметна модель" as Model
+  component "PropertyPersistence\nконтракт збереження" as Persistence
+  component "SqlitePropertyPersistence\nSQL-сервіс" as Sqlite
+}
+
+database "Локальна SQLite БД\n target/propertyinsurance.db" as Database
+
+Client --> UI : GET /
+UI --> Web : HTTP CRUD /api/propertyinsurance
+Web --> Controller : JSON та route-param
+Controller --> Model : перевіряє предметні правила
+Controller --> Persistence : CRUD контракт
+Persistence <|.. Sqlite
+Sqlite --> Database : SQL INSERT/SELECT/UPDATE/DELETE
+Controller --> View : предметний/контрактний результат
+View --> Web : HTTP-код і JSON
+Web --> Client : статична сторінка / JSON
+@enduml

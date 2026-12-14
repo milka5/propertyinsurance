@@ -8,8 +8,12 @@ import java.util.List;
 
 public class PropertyInsuranceApp {
     public static void main(String[] args) {
-        run(Path.of("target", "propertyinsurance.db"),
-                Path.of("target", "propertyinsurance.html"));
+        Injector injector = Guice.createInjector(
+                new PersistenceModule(Path.of("target", "propertyinsurance.db")),
+                new WebServerModule());
+        WebServer server = injector.getInstance(WebServer.class);
+        server.start();
+        Runtime.getRuntime().addShutdownHook(new Thread(server::stop));
     }
 
     static void run(Path databasePath, Path htmlPath) {

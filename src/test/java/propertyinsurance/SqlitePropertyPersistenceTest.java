@@ -59,6 +59,27 @@ class SqlitePropertyPersistenceTest {
         assertTrue(property.findAll().isEmpty());
     }
 
+    @Test
+    void rejectsDuplicateCreateAndUpdatesOnlyExistingDescriptionAndValue() {
+        Property property = newProperty("PROP-010", "Квартира", 100.0);
+        PropertyPersistence persistence = injector.getInstance(PropertyPersistence.class);
+
+        assertEquals(PropertyPersistence.CreateResult.CREATED,
+                persistence.create(property));
+        assertEquals(PropertyPersistence.CreateResult.DUPLICATE,
+                persistence.create(property));
+        assertEquals(PropertyPersistence.UpdateResult.UPDATED,
+                persistence.update("PROP-010", "Новий опис", 250.0));
+        assertEquals(PropertyPersistence.UpdateResult.NOT_FOUND,
+                persistence.update("PROP-999", "Немає", 300.0));
+        assertEquals(PropertyPersistence.DeleteResult.DELETED,
+                persistence.delete("PROP-010"));
+        assertEquals(PropertyPersistence.DeleteResult.NOT_FOUND,
+                persistence.delete("PROP-010"));
+
+        assertTrue(property.findAll().isEmpty());
+    }
+
     private Property newProperty(String id, String description, double value) {
         Property property = injector.getInstance(Property.class);
         property.initialize(id, description, value);

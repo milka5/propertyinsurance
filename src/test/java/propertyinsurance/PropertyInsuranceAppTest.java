@@ -17,6 +17,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class PropertyInsuranceAppTest {
+    @Test
+    void guiceBindsPersistenceAndWebServerForMvcStartup() {
+        com.google.inject.Injector injector = Guice.createInjector(
+                new PersistenceModule(temporaryDirectory.resolve("mvc.db")),
+                new WebServerModule());
+        assertTrue(injector.getInstance(PropertyPersistence.class)
+                instanceof SqlitePropertyPersistence);
+        assertTrue(injector.getInstance(WebServer.class)
+                instanceof JavalinPropertyWebServer);
+    }
     private static final String ORIGINAL_DEMO_OUTPUT = String.join(
             "\n",
             "Заявка подана та очікує перегляду.",

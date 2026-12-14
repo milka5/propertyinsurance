@@ -27,6 +27,15 @@ class PropertyTest {
 
         property.initialize(" ", "Квартира", 100.0);
         assertFalse(property.isValid());
+
+        property.initialize(" PROP-001 ", " Квартира ", Double.NaN);
+        assertFalse(property.isValid());
+        property.initialize(" PROP-001 ", " Квартира ", Double.POSITIVE_INFINITY);
+        assertFalse(property.isValid());
+
+        property.initialize(" PROP-001 ", " Квартира ", 100.0);
+        assertEquals("PROP-001", property.getId());
+        assertEquals("Квартира", property.getDescription());
     }
 
     @Test

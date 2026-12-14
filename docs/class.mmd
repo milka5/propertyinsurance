@@ -38,6 +38,9 @@ classDiagram
         <<interface>>
         +save(property: Property) void
         +findAll() List~PropertyRecord~
+        +create(property: Property) CreateResult
+        +update(id: String, description: String, declaredValue: double) UpdateResult
+        +delete(id: String) DeleteResult
     }
 
     class PropertyRecord {
@@ -51,6 +54,9 @@ classDiagram
         -Provider~Connection~ connectionProvider
         +save(property: Property) void
         +findAll() List~PropertyRecord~
+        +create(property: Property) CreateResult
+        +update(id: String, description: String, declaredValue: double) UpdateResult
+        +delete(id: String) DeleteResult
     }
 
     class PersistenceModule {
@@ -186,6 +192,37 @@ classDiagram
         ~run(databasePath: Path, htmlPath: Path) void <<static>>
     }
 
+    class PropertyController {
+        -PropertyPersistence persistence
+        +PropertyController(persistence: PropertyPersistence)
+        +findAll() Result
+        +create(property: Property) Result
+        +update(id: String, description: String, declaredValue: double) Result
+        +delete(id: String) Result
+    }
+
+    class PropertyView {
+        +from(result: PropertyController.Result) HttpResponse
+    }
+
+    class WebServer {
+        <<interface>>
+        +start() void
+        +stop() void
+    }
+
+    class JavalinPropertyWebServer {
+        -PropertyController controller
+        -PropertyView view
+        -Javalin javalin
+        +start() void
+        +stop() void
+    }
+
+    class WebServerModule {
+        #configure() void
+    }
+
     Customer "1" o-- "many" Property : володіє
     Customer "1" --> "many" InsuranceApplication : подає
     Customer "1" --> "many" Claim : створює
@@ -212,6 +249,14 @@ classDiagram
     SqlitePropertyPersistence ..> PropertyRecord : повертає
     HtmlPropertyPageGenerator ..> PropertyRecord : формує таблицю
     PropertyInsuranceApp ..> PersistenceModule : створює Injector
+    PropertyInsuranceApp ..> WebServerModule : створює Injector
+    PropertyInsuranceApp ..> WebServer : запускає
+    WebServerModule ..> WebServer : прив'язує до Javalin
+    WebServer <|.. JavalinPropertyWebServer : реалізує
+    JavalinPropertyWebServer --> PropertyController : передає запити
+    JavalinPropertyWebServer --> PropertyView : передає відповіді
+    PropertyController --> PropertyPersistence : оркеструє
+    PropertyController --> PropertyView : передає предметний результат
     PropertyInsuranceApp ..> HtmlPropertyPageGenerator : генерує сторінку
     InsuranceAgent --> InsuranceApplication : опрацьовує
     InsuranceAgent --> InsurancePolicy : оновлює
