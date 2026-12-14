@@ -10,9 +10,9 @@
 
 **Мета**: Підготувати Maven-проєкт і стандартну структуру вихідних файлів.
 
-- [ ] T001 Створити Maven-конфігурацію Java 21 із залежностями Guice 7, `sqlite-jdbc` і JUnit 5 у `pom.xml`
-- [ ] T002 Перемістити вихідні класи з `src/propertyinsurance/` до стандартного каталогу `src/main/java/propertyinsurance/`
-- [ ] T003 Створити каталог `src/test/java/propertyinsurance/` для майбутніх перевірок Maven
+- [X] T001 Створити Maven-конфігурацію Java 21 із залежностями Guice 7, `sqlite-jdbc` і JUnit 5 у `pom.xml`
+- [X] T002 Перемістити вихідні класи з `src/propertyinsurance/` до стандартного каталогу `src/main/java/propertyinsurance/`
+- [X] T003 Створити каталог `src/test/java/propertyinsurance/` для майбутніх перевірок Maven
 
 ---
 
@@ -22,12 +22,12 @@
 
 **Критично**: Цю фазу потрібно завершити до реалізації окремих користувацьких історій.
 
-- [ ] T004 Створити предметний контракт збереження `PropertyPersistence` з методами `save(Property)` і `findAll()` у `src/main/java/propertyinsurance/PropertyPersistence.java`
-- [ ] T005 Реалізувати JDBC-сервіс `SqlitePropertyPersistence` зі створенням таблиці, UPSERT і читанням `ORDER BY id ASC` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T006 Створити модуль Guice `PersistenceModule`, який прив’язує `PropertyPersistence` до `SqlitePropertyPersistence` і надає JDBC `Connection` до `target/propertyinsurance.db` у `src/main/java/propertyinsurance/PersistenceModule.java`
-- [ ] T007 Додати єдине впровадження контракта через конструктор Property з анотацією `@Inject` у `src/main/java/propertyinsurance/Property.java`
-- [ ] T008 Створити точку входу Maven-додатка, яка створює Guice `Injector`, отримує `Property` і викликає збереження після наявних сценаріїв у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T009 Створити генератор статичного HTML зі заголовками та сирим текстом опису у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
+- [X] T004 Створити предметний контракт збереження `PropertyPersistence` з методами `save(Property)` і `findAll()` у `src/main/java/propertyinsurance/PropertyPersistence.java`
+- [X] T005 Реалізувати JDBC-сервіс `SqlitePropertyPersistence` зі створенням таблиці, UPSERT і читанням `ORDER BY id ASC` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T006 Створити модуль Guice `PersistenceModule`, який прив’язує `PropertyPersistence` до `SqlitePropertyPersistence` і надає JDBC `Connection` до `target/propertyinsurance.db` у `src/main/java/propertyinsurance/PersistenceModule.java`
+- [X] T007 Додати єдине впровадження контракта через конструктор Property з анотацією `@Inject` у `src/main/java/propertyinsurance/Property.java`
+- [X] T008 Створити точку входу Maven-додатка, яка створює Guice `Injector`, отримує `Property` і викликає збереження після наявних сценаріїв у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T009 Створити генератор статичного HTML зі заголовками та сирим текстом опису у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
 
 **Контрольна точка**: Основа збереження та впровадження залежностей готова для окремих історій.
 
@@ -39,15 +39,15 @@
 
 **Незалежна перевірка**: Запустити застосунок, перевірити файл `target/propertyinsurance.db`, повторно запустити застосунок і відкрити `target/propertyinsurance.html`.
 
-- [ ] T010 [P] [US1] Додати перевірку валідності майна за непорожнім описом і додатною оголошеною вартістю у `src/main/java/propertyinsurance/Property.java`
-- [ ] T011 [US1] Передавати валідне майно в контракт збереження, не викликаючи контракт для невалідних екземплярів у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T012 [US1] Реалізувати UPSERT за первинним ключем ідентифікатора у таблиці `properties` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T013 [US1] Реалізувати читання записів з бази у зростаючому порядку за ідентифікатором у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T014 [US1] Згенерувати `target/propertyinsurance.html` із заголовками `Ідентифікатор`, `Опис`, `Оголошена вартість` у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
-- [ ] T015 [US1] Передавати оголошену вартість у HTML через `Double.toString(...)` без довільного округлення у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
-- [ ] T016 [US1] Додати порожній стан HTML-таблиці із заголовками та українським текстом про відсутність даних у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
-- [ ] T017 [US1] Запобігти екрануванню символів опису, включно з `<`, `>`, `&` і кавичками, у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
-- [ ] T018 [US1] Додати явну українську обробку помилок SQLite і зупинку генерації HTML у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T010 [P] [US1] Додати перевірку валідності майна за непорожнім описом і додатною оголошеною вартістю у `src/main/java/propertyinsurance/Property.java`
+- [X] T011 [US1] Передавати валідне майно в контракт збереження, не викликаючи контракт для невалідних екземплярів у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T012 [US1] Реалізувати UPSERT за первинним ключем ідентифікатора у таблиці `properties` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T013 [US1] Реалізувати читання записів з бази у зростаючому порядку за ідентифікатором у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T014 [US1] Згенерувати `target/propertyinsurance.html` із заголовками `Ідентифікатор`, `Опис`, `Оголошена вартість` у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
+- [X] T015 [US1] Передавати оголошену вартість у HTML через `Double.toString(...)` без довільного округлення у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
+- [X] T016 [US1] Додати порожній стан HTML-таблиці із заголовками та українським текстом про відсутність даних у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
+- [X] T017 [US1] Запобігти екрануванню символів опису, включно з `<`, `>`, `&` і кавичками, у `src/main/java/propertyinsurance/HtmlPropertyPageGenerator.java`
+- [X] T018 [US1] Додати явну українську обробку помилок SQLite і зупинку генерації HTML у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
 
 **Контрольна точка**: Користувацька історія 1 має самостійно зберігати дані, оновлювати записи та створювати HTML.
 
@@ -59,10 +59,10 @@
 
 **Незалежна перевірка**: Запустити демонстрацію й перевірити наявні сценарії оформлення поліса й обробки заяви разом із незмінними українськими повідомленнями.
 
-- [ ] T019 [P] [US2] Залишити наявні сценарії оформлення поліса в консольному виконанні у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T020 [P] [US2] Залишити наявні сценарії обробки страхової заяви й консольну симуляцію виплати у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T021 [US2] Додати збереження валідного майна до завершення сценаріїв, не змінюючи порядок або текст консольних повідомлень у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T022 [US2] Переконатися, що невалідне майно не викликає сценарій збереження й не змінює результат відхилення заявки у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T019 [P] [US2] Залишити наявні сценарії оформлення поліса в консольному виконанні у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T020 [P] [US2] Залишити наявні сценарії обробки страхової заяви й консольну симуляцію виплати у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T021 [US2] Додати збереження валідного майна до завершення сценаріїв, не змінюючи порядок або текст консольних повідомлень у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T022 [US2] Переконатися, що невалідне майно не викликає сценарій збереження й не змінює результат відхилення заявки у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
 
 **Контрольна точка**: Користувацькі історії 1 і 2 працюють разом без зміни наявної демонстрації.
 
@@ -74,10 +74,10 @@
 
 **Незалежна перевірка**: Виконати документовані команди Maven із кореня проєкту без IDE й перевірити створені файли в `target`.
 
-- [ ] T023 [P] [US3] Оновити вимоги JDK 21 і Maven-команди в `README.md`
-- [ ] T024 [P] [US3] Додати точні команди збірки та запуску через Maven у `README.md`
-- [ ] T025 [US3] Додати точний шлях `target/propertyinsurance.html` і опис локального файлу SQLite у `README.md`
-- [ ] T026 [US3] Налаштувати Maven-плагін виконання для запуску `propertyinsurance.PropertyInsuranceApp` у `pom.xml`
+- [X] T023 [P] [US3] Оновити вимоги JDK 21 і Maven-команди в `README.md`
+- [X] T024 [P] [US3] Додати точні команди збірки та запуску через Maven у `README.md`
+- [X] T025 [US3] Додати точний шлях `target/propertyinsurance.html` і опис локального файлу SQLite у `README.md`
+- [X] T026 [US3] Налаштувати Maven-плагін виконання для запуску `propertyinsurance.PropertyInsuranceApp` у `pom.xml`
 
 **Контрольна точка**: Усі користувацькі історії готові до спільної перевірки із чистого стану Maven-проєкту.
 
@@ -87,13 +87,13 @@
 
 **Мета**: Актуалізувати документацію, діаграми й перевірки швидкого запуску.
 
-- [ ] T027 [P] Оновити `docs/class.mmd`, показавши `AbstractModule`, прив’язку контракту, `Injector`, впровадження в `Property`, JDBC-сервіс і генератор HTML
-- [ ] T028 [P] Оновити `docs/sequence.mmd`, показавши створення Injector, отримання майна, перевірку, SQL UPSERT, читання і генерацію HTML
-- [ ] T029 [P] Перевірити узгодженість назв класів і зв’язків із поточною реалізацією в `docs/class.mmd`
-- [ ] T030 Виконати перевірку сценарію першого запуску з `specs/003-sqlite-guice-persistence/quickstart.md`
-- [ ] T031 Перевірити повторний запуск, оновлення запису за тим самим ідентифікатором і збереження попередніх записів
-- [ ] T032 Перевірити порожню БД, невалідне майно, сортування HTML і сирі символи опису відповідно до `specs/003-sqlite-guice-persistence/quickstart.md`
-- [ ] T033 Перевірити Maven-команди й відсутність помилок JDK 21 із кореня репозиторію
+- [X] T027 [P] Оновити `docs/class.mmd`, показавши `AbstractModule`, прив’язку контракту, `Injector`, впровадження в `Property`, JDBC-сервіс і генератор HTML
+- [X] T028 [P] Оновити `docs/sequence.mmd`, показавши створення Injector, отримання майна, перевірку, SQL UPSERT, читання і генерацію HTML
+- [X] T029 [P] Перевірити узгодженість назв класів і зв’язків із поточною реалізацією в `docs/class.mmd`
+- [X] T030 Виконати перевірку сценарію першого запуску з `specs/003-sqlite-guice-persistence/quickstart.md`
+- [X] T031 Перевірити повторний запуск, оновлення запису за тим самим ідентифікатором і збереження попередніх записів
+- [X] T032 Перевірити порожню БД, невалідне майно, сортування HTML і сирі символи опису відповідно до `specs/003-sqlite-guice-persistence/quickstart.md`
+- [X] T033 Перевірити Maven-команди й відсутність помилок JDK 21 із кореня репозиторію
 
 ---
 
