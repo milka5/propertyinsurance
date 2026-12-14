@@ -1,9 +1,27 @@
 package propertyinsurance;
 
+import com.google.inject.Guice;
+import com.google.inject.Injector;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+
 public class PropertyInsuranceApp {
     public static void main(String[] args) {
+        Injector injector = Guice.createInjector(
+                new PersistenceModule(Path.of("target", "propertyinsurance.db")),
+                new WebServerModule());
+        WebServer server = injector.getInstance(WebServer.class);
+        server.start();
+        Runtime.getRuntime().addShutdownHook(new Thread(server::stop));
+    }
+
+    static void run(Path databasePath, Path htmlPath) {
+        Injector injector = Guice.createInjector(
+                new PersistenceModule(databasePath));
         Customer customer = new Customer("CUST-001", "kyiv@example.ua");
-        Property validProperty = new Property("PROP-001", "Квартира в Києві", 1000000);
+        Property validProperty = injector.getInstance(Property.class);
+        validProperty.initialize("PROP-001", "Квартира в Києві", 1000000);
         InsuranceApplication application =
                 customer.createInsuranceApplication(validProperty);
 
@@ -30,8 +48,8 @@ public class PropertyInsuranceApp {
                 policy, "Некоректна від’ємна оцінка збитків", -100);
         agent.processPayment(negativeClaim);
 
-        Property invalidProperty =
-                new Property("PROP-002", "", 500000);
+        Property invalidProperty = injector.getInstance(Property.class);
+        invalidProperty.initialize("PROP-002", "", 500000);
         InsuranceApplication rejectedApplication =
                 customer.createInsuranceApplication(invalidProperty);
         rejectedApplication.submit();
@@ -43,5 +61,26 @@ public class PropertyInsuranceApp {
 
         agent.updatePolicyStatus(policy, "Completed");
         agent.updatePolicyStatus(policy, "Active");
+
+        List<PropertyRecord> properties;
+        try {
+            if (validProperty.isValid()) {
+                validProperty.save();
+            }
+            properties = validProperty.findAll();
+        } catch (RuntimeException exception) {
+            System.err.println(
+                    "Помилка роботи з SQLite; генерацію HTML зупинено: "
+                            + exception.getMessage());
+            return;
+        }
+
+        try {
+            new HtmlPropertyPageGenerator().generate(properties, htmlPath);
+        } catch (IOException exception) {
+            System.err.println(
+                    "Не вдалося створити HTML-сторінку: "
+                            + exception.getMessage());
+        }
     }
 }
