@@ -8,8 +8,12 @@ export class PersistenceModule {
   constructor(private readonly databasePath = resolve("data", "propertyinsurance.db")) {}
 
   configure(): void {
-    const databasePath = resolve(this.databasePath);
-    mkdirSync(dirname(databasePath), { recursive: true });
+    const databasePath = this.databasePath === ":memory:"
+      ? this.databasePath
+      : resolve(this.databasePath);
+    if (databasePath !== ":memory:") {
+      mkdirSync(dirname(databasePath), { recursive: true });
+    }
     container.registerInstance(DATABASE_PATH, databasePath);
     container.registerSingleton(PROPERTY_PERSISTENCE, SqlitePropertyPersistence);
   }
