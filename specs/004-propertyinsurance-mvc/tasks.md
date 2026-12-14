@@ -10,9 +10,9 @@
 
 **Мета**: Підготувати Maven-проєкт і структуру вихідних файлів для MVC-вебзастосунку.
 
-- [ ] T001 Додати залежності Javalin 6, Jackson `databind`, `slf4j-simple` та налаштувати Maven-запуск у `pom.xml`
-- [ ] T002 Створити каталог статичних вебресурсів `src/main/resources/public/` і каталог моделей/адаптера за поточною структурою Maven
-- [ ] T003 Підготувати тестові класи для предметної моделі, збереження, контролера, вигляду й вебсервера в `src/test/java/propertyinsurance/`
+- [X] T001 Додати залежності Javalin 6, Jackson `databind`, `slf4j-simple` та налаштувати Maven-запуск у `pom.xml`
+- [X] T002 Створити каталог статичних вебресурсів `src/main/resources/public/` і каталог моделей/адаптера за поточною структурою Maven
+- [X] T003 Підготувати тестові класи для предметної моделі, збереження, контролера, вигляду й вебсервера в `src/test/java/propertyinsurance/`
 
 ---
 
@@ -22,17 +22,17 @@
 
 **Критично**: Цю фазу потрібно завершити до реалізації окремих користувацьких історій.
 
-- [ ] T004 Додати предметні правила й `trim` для `id`, `description` і перевірку скінченної додатної `declaredValue` у `src/main/java/propertyinsurance/Property.java`
-- [ ] T005 Актуалізувати незмінний запис `PropertyRecord` для читання даних майна в `src/main/java/propertyinsurance/PropertyRecord.java`
-- [ ] T006 Розширити предметний контракт CRUD-збереження операціями `findAll`, `create`, `update` і `delete` у `src/main/java/propertyinsurance/PropertyPersistence.java`
-- [ ] T007 Реалізувати окремі SQL-операції та створення таблиці майна у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T008 Додати прив'язки `PropertyPersistence` і спільного SQLite-з’єднання в `src/main/java/propertyinsurance/PersistenceModule.java`
-- [ ] T009 Реалізувати оркестрування предметних запитів без SQL і Javalin у `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T010 Реалізувати перетворення предметних і контрактних результатів на HTTP-коди й JSON у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T011 Створити інтерфейс життєвого циклу вебсервера у `src/main/java/propertyinsurance/WebServer.java`
-- [ ] T012 Створити єдиний Javalin/Jackson-адаптер маршрутів і статичних ресурсів у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T013 Створити модуль Guice для прив’язки інтерфейсу `WebServer` до Javalin-реалізації у `src/main/java/propertyinsurance/WebServerModule.java`
-- [ ] T014 Перевести точку входу до створення `Injector` для збереження і запуску вебсервера у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T004 Додати предметні правила й `trim` для `id`, `description` і перевірку скінченної додатної `declaredValue` у `src/main/java/propertyinsurance/Property.java`
+- [X] T005 Актуалізувати незмінний запис `PropertyRecord` для читання даних майна в `src/main/java/propertyinsurance/PropertyRecord.java`
+- [X] T006 Розширити предметний контракт CRUD-збереження операціями `findAll`, `create`, `update` і `delete` у `src/main/java/propertyinsurance/PropertyPersistence.java`
+- [X] T007 Реалізувати окремі SQL-операції та створення таблиці майна у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T008 Додати прив'язки `PropertyPersistence` і спільного SQLite-з’єднання в `src/main/java/propertyinsurance/PersistenceModule.java`
+- [X] T009 Реалізувати оркестрування предметних запитів без SQL і Javalin у `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T010 Реалізувати перетворення предметних і контрактних результатів на HTTP-коди й JSON у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T011 Створити інтерфейс життєвого циклу вебсервера у `src/main/java/propertyinsurance/WebServer.java`
+- [X] T012 Створити єдиний Javalin/Jackson-адаптер маршрутів і статичних ресурсів у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T013 Створити модуль Guice для прив’язки інтерфейсу `WebServer` до Javalin-реалізації у `src/main/java/propertyinsurance/WebServerModule.java`
+- [X] T014 Перевести точку входу до створення `Injector` для збереження і запуску вебсервера у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
 
 **Контрольна точка**: Основа предметних правил, збереження і MVC готова для окремих користувацьких історій.
 
@@ -46,18 +46,18 @@
 
 ### Перевірки Користувацької історії 1
 
-- [ ] T015 [P] [US1] Додати перевірку предметної валідності та відображення полів майна у `src/test/java/propertyinsurance/PropertyTest.java`
-- [ ] T016 [P] [US1] Додати HTTP-перевірку `GET /` і `GET /api/propertyinsurance` для списку й порожнього стану у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
-- [ ] T017 [P] [US1] Додати перевірку відповідей читання і помилки сховища у `src/test/java/propertyinsurance/PropertyViewTest.java`
+- [X] T015 [P] [US1] Додати перевірку предметної валідності та відображення полів майна у `src/test/java/propertyinsurance/PropertyTest.java`
+- [X] T016 [P] [US1] Додати HTTP-перевірку `GET /` і `GET /api/propertyinsurance` для списку й порожнього стану у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
+- [X] T017 [P] [US1] Додати перевірку відповідей читання і помилки сховища у `src/test/java/propertyinsurance/PropertyViewTest.java`
 
 ### Реалізація Користувацької історії 1
 
-- [ ] T018 [US1] Реалізувати читання впорядкованого списку майна через контролер у `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T019 [US1] Реалізувати JSON-відповідь `200` зі списком або `[]` у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T020 [US1] Оголосити маршрут `GET /api/propertyinsurance` і статичний маршрут `/` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T021 [P] [US1] Створити мінімалістичну таблицю майна, порожній стан і розмітку однієї сторінки в `src/main/resources/public/index.html`
-- [ ] T022 [P] [US1] Додати мінімалістичне адаптивне оформлення таблиці, форми і повідомлень у `src/main/resources/public/styles.css`
-- [ ] T023 [US1] Реалізувати завантаження через `fetch`, оновлення таблиці й текстові повідомлення в `src/main/resources/public/app.js`
+- [X] T018 [US1] Реалізувати читання впорядкованого списку майна через контролер у `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T019 [US1] Реалізувати JSON-відповідь `200` зі списком або `[]` у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T020 [US1] Оголосити маршрут `GET /api/propertyinsurance` і статичний маршрут `/` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T021 [P] [US1] Створити мінімалістичну таблицю майна, порожній стан і розмітку однієї сторінки в `src/main/resources/public/index.html`
+- [X] T022 [P] [US1] Додати мінімалістичне адаптивне оформлення таблиці, форми і повідомлень у `src/main/resources/public/styles.css`
+- [X] T023 [US1] Реалізувати завантаження через `fetch`, оновлення таблиці й текстові повідомлення в `src/main/resources/public/app.js`
 
 **Контрольна точка**: Користувацька історія 1 самостійно показує список майна або порожній стан на порту 8080.
 
@@ -71,22 +71,22 @@
 
 ### Перевірки Користувацької історії 2
 
-- [ ] T024 [P] [US2] Додати перевірки `trim`, невалідних полів і неприпустимого ідентифікатора майна у `src/test/java/propertyinsurance/PropertyTest.java`
-- [ ] T025 [P] [US2] Додати перевірки окремого INSERT, дубліката, UPDATE без зміни `id` і відсутнього запису у `src/test/java/propertyinsurance/SqlitePropertyPersistenceTest.java`
-- [ ] T026 [P] [US2] Додати перевірки контролера для невалідного тіла, дубліката і виправлення у `src/test/java/propertyinsurance/PropertyControllerTest.java`
-- [ ] T027 [P] [US2] Додати перевірки HTTP `400/422`, `409`, `404` і `200/201` у `src/test/java/propertyinsurance/PropertyViewTest.java`
-- [ ] T028 [P] [US2] Додати перевірки POST і PUT/PATCH маршрутів у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
+- [X] T024 [P] [US2] Додати перевірки `trim`, невалідних полів і неприпустимого ідентифікатора майна у `src/test/java/propertyinsurance/PropertyTest.java`
+- [X] T025 [P] [US2] Додати перевірки окремого INSERT, дубліката, UPDATE без зміни `id` і відсутнього запису у `src/test/java/propertyinsurance/SqlitePropertyPersistenceTest.java`
+- [X] T026 [P] [US2] Додати перевірки контролера для невалідного тіла, дубліката і виправлення у `src/test/java/propertyinsurance/PropertyControllerTest.java`
+- [X] T027 [P] [US2] Додати перевірки HTTP `400/422`, `409`, `404` і `200/201` у `src/test/java/propertyinsurance/PropertyViewTest.java`
+- [X] T028 [P] [US2] Додати перевірки POST і PUT/PATCH маршрутів у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
 
 ### Реалізація Користувацької історії 2
 
-- [ ] T029 [US2] Реалізувати предметне створення запису й відмову дубліката в `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T030 [US2] Реалізувати окремий SQL INSERT із перетворенням порушення первинного ключа на відмову дубліката у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T031 [US2] Реалізувати предметне виправлення `description` і `declaredValue` із цільовим `id` маршруту у `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T032 [US2] Реалізувати SQL UPDATE лише для `description` і `declaredValue` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T033 [US2] Повернути `201` із створеним JSON і `409` для дубліката у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T034 [US2] Повернути `200` із оновленим JSON і `404` для відсутнього майна у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T035 [US2] Оголосити маршрути `POST /api/propertyinsurance` і `PUT/PATCH /api/propertyinsurance/{id}` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T036 [US2] Додати серверну ініціацію створення й виправлення з елементів однієї сторінки у `src/main/resources/public/app.js`
+- [X] T029 [US2] Реалізувати предметне створення запису й відмову дубліката в `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T030 [US2] Реалізувати окремий SQL INSERT із перетворенням порушення первинного ключа на відмову дубліката у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T031 [US2] Реалізувати предметне виправлення `description` і `declaredValue` із цільовим `id` маршруту у `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T032 [US2] Реалізувати SQL UPDATE лише для `description` і `declaredValue` у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T033 [US2] Повернути `201` із створеним JSON і `409` для дубліката у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T034 [US2] Повернути `200` із оновленим JSON і `404` для відсутнього майна у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T035 [US2] Оголосити маршрути `POST /api/propertyinsurance` і `PUT/PATCH /api/propertyinsurance/{id}` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T036 [US2] Додати серверну ініціацію створення й виправлення з елементів однієї сторінки у `src/main/resources/public/app.js`
 
 **Контрольна точка**: Користувацькі історії 1 і 2 самостійно підтримують читання, створення й виправлення майна.
 
@@ -100,16 +100,16 @@
 
 ### Перевірки Користувацької історії 3
 
-- [ ] T037 [P] [US3] Додати перевірки успішного DELETE та відсутнього запису у `src/test/java/propertyinsurance/SqlitePropertyPersistenceTest.java`
-- [ ] T038 [P] [US3] Додати HTTP-перевірки видалення та повторного видалення у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
+- [X] T037 [P] [US3] Додати перевірки успішного DELETE та відсутнього запису у `src/test/java/propertyinsurance/SqlitePropertyPersistenceTest.java`
+- [X] T038 [P] [US3] Додати HTTP-перевірки видалення та повторного видалення у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
 
 ### Реалізація Користувацької історії 3
 
-- [ ] T039 [US3] Реалізувати предметну оркестрацію видалення у `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T040 [US3] Реалізувати окремий SQL DELETE із нульовим результатом для відсутнього запису у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
-- [ ] T041 [US3] Повернути `204` для успішного видалення або `404` для відсутнього запису у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T042 [US3] Оголосити маршрут `DELETE /api/propertyinsurance/{id}` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T043 [US3] Додати кнопку видалення й оновлення списку після відповіді сервера у `src/main/resources/public/app.js`
+- [X] T039 [US3] Реалізувати предметну оркестрацію видалення у `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T040 [US3] Реалізувати окремий SQL DELETE із нульовим результатом для відсутнього запису у `src/main/java/propertyinsurance/SqlitePropertyPersistence.java`
+- [X] T041 [US3] Повернути `204` для успішного видалення або `404` для відсутнього запису у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T042 [US3] Оголосити маршрут `DELETE /api/propertyinsurance/{id}` у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T043 [US3] Додати кнопку видалення й оновлення списку після відповіді сервера у `src/main/resources/public/app.js`
 
 **Контрольна точка**: Користувацька історія 3 самостійно видаляє наявне майно й відмовляє для відсутнього.
 
@@ -123,18 +123,18 @@
 
 ### Перевірки Користувацької історії 4
 
-- [ ] T044 [P] [US4] Додати перевірку Guice-прив’язки адаптера і збереження у `src/test/java/propertyinsurance/PropertyInsuranceAppTest.java`
-- [ ] T045 [P] [US4] Додати перевірку повного HTTP-сценарію читання/створення/виправлення/видалення у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
-- [ ] T046 [P] [US4] Додати перевірку відокремлення контролера й вигляду від Javalin і SQL у `src/test/java/propertyinsurance/PropertyControllerTest.java`
+- [X] T044 [P] [US4] Додати перевірку Guice-прив’язки адаптера і збереження у `src/test/java/propertyinsurance/PropertyInsuranceAppTest.java`
+- [X] T045 [P] [US4] Додати перевірку повного HTTP-сценарію читання/створення/виправлення/видалення у `src/test/java/propertyinsurance/PropertyWebServerTest.java`
+- [X] T046 [P] [US4] Додати перевірку відокремлення контролера й вигляду від Javalin і SQL у `src/test/java/propertyinsurance/PropertyControllerTest.java`
 
 ### Реалізація Користувацької історії 4
 
-- [ ] T047 [US4] Створити стартову конфігурацію Guice для з’єднання, сервісу збереження й Javalin-вебсервера у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
-- [ ] T048 [US4] Налаштувати порт `8080`, звичайний запуск сервера й кореневий маршрут у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T049 [US4] Переконатися, що Javalin і Jackson присутні лише в адаптері вебсервера у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
-- [ ] T050 [US4] Переконатися, що контролер не залежить від Javalin і SQL у `src/main/java/propertyinsurance/PropertyController.java`
-- [ ] T051 [US4] Переконатися, що вигляд не перевіряє предметні правила і не змінює модель у `src/main/java/propertyinsurance/PropertyView.java`
-- [ ] T052 [US4] Зареєструвати єдині singleton-компоненти інфраструктури та не реєструвати `Property`/`Customer` як singleton у `src/main/java/propertyinsurance/PersistenceModule.java` та `src/main/java/propertyinsurance/WebServerModule.java`
+- [X] T047 [US4] Створити стартову конфігурацію Guice для з’єднання, сервісу збереження й Javalin-вебсервера у `src/main/java/propertyinsurance/PropertyInsuranceApp.java`
+- [X] T048 [US4] Налаштувати порт `8080`, звичайний запуск сервера й кореневий маршрут у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T049 [US4] Переконатися, що Javalin і Jackson присутні лише в адаптері вебсервера у `src/main/java/propertyinsurance/JavalinPropertyWebServer.java`
+- [X] T050 [US4] Переконатися, що контролер не залежить від Javalin і SQL у `src/main/java/propertyinsurance/PropertyController.java`
+- [X] T051 [US4] Переконатися, що вигляд не перевіряє предметні правила і не змінює модель у `src/main/java/propertyinsurance/PropertyView.java`
+- [X] T052 [US4] Зареєструвати єдині singleton-компоненти інфраструктури та не реєструвати `Property`/`Customer` як singleton у `src/main/java/propertyinsurance/PersistenceModule.java` та `src/main/java/propertyinsurance/WebServerModule.java`
 
 **Контрольна точка**: Застосунок запускається стандартною Maven-командою на порту 8080 і повністю розмежовує MVC, HTTP і SQL.
 
@@ -144,15 +144,15 @@
 
 **Мета**: Актуалізувати документацію, діаграми й перевірки всіх сценаріїв швидкого запуску.
 
-- [ ] T053 [P] Оновити `docs/class.mmd`, показавши модель, контролер, вигляд, адаптер, сервіси й SQLite
-- [ ] T054 [P] Оновити `docs/sequence.mmd`, показавши запуск, HTTP-запит, MVC-взаємодію та SQL-запит
-- [ ] T055 [P] Створити `docs/component.puml` із клієнтом, локальним сервером, MVC-компонентами й SQLite-сховищем
-- [ ] T056 Оновити `README.md` вимогами JDK 21, Maven-збіркою, запуском порту 8080 і маршрутом `/`
-- [ ] T057 Виконати `mvn clean test` із кореня репозиторію й усунути помилки JDK 21/залежностей
-- [ ] T058 Запустити `mvn exec:java` і перевірити доступність `http://localhost:8080/`
-- [ ] T059 Перевірити сценарій читання, створення, виправлення, видалення й відсутнього запису відповідно до `specs/004-propertyinsurance-mvc/quickstart.md`
-- [ ] T060 Перевірити мінімалістичне оформлення, порожній стан і відсутність CDN у `src/main/resources/public/index.html`, `src/main/resources/public/styles.css` і `src/main/resources/public/app.js`
-- [ ] T061 Перевірити класи й запити на предмет єдиних меж MVC і відповідності `specs/004-propertyinsurance-mvc/spec.md`
+- [X] T053 [P] Оновити `docs/class.mmd`, показавши модель, контролер, вигляд, адаптер, сервіси й SQLite
+- [X] T054 [P] Оновити `docs/sequence.mmd`, показавши запуск, HTTP-запит, MVC-взаємодію та SQL-запит
+- [X] T055 [P] Створити `docs/component.puml` із клієнтом, локальним сервером, MVC-компонентами й SQLite-сховищем
+- [X] T056 Оновити `README.md` вимогами JDK 21, Maven-збіркою, запуском порту 8080 і маршрутом `/`
+- [X] T057 Виконати `mvn clean test` із кореня репозиторію й усунути помилки JDK 21/залежностей
+- [X] T058 Запустити `mvn exec:java` і перевірити доступність `http://localhost:8080/`
+- [X] T059 Перевірити сценарій читання, створення, виправлення, видалення й відсутнього запису відповідно до `specs/004-propertyinsurance-mvc/quickstart.md`
+- [X] T060 Перевірити мінімалістичне оформлення, порожній стан і відсутність CDN у `src/main/resources/public/index.html`, `src/main/resources/public/styles.css` і `src/main/resources/public/app.js`
+- [X] T061 Перевірити класи й запити на предмет єдиних меж MVC і відповідності `specs/004-propertyinsurance-mvc/spec.md`
 
 ---
 
@@ -254,3 +254,10 @@ T029–T036 Реалізація моделі, БД, контролера, ви�
 - Позначка `[Story]` установлюється тільки для завдань користувацьких історій.
 - Кожне завдання містить конкретний шлях до файлу.
 - Після кожної користувацької історії виконувати її контрольну точку окремо.
+
+## Phase 8: Convergence
+
+- [ ] T062 Узгодити взаємодію контролера й вигляду з вимогою MVC, не додаючи SQL чи залежності від вебфреймворку до контролера, per FR-014 (partial)
+- [ ] T063 Прибрати Singleton-прив'язки `PropertyController` і `PropertyView`, залишивши лише дозволені типи компонентів singleton, per FR-018 (contradicts)
+- [ ] T064 Зберігати повідомлення про успішну CRUD-відповідь після оновлення списку у `src/main/resources/public/app.js`, per FR-021 (partial)
+- [ ] T065 Видалити або обґрунтувати непотрібний no-op `PropertyPersistenceProxy` у `JavalinPropertyWebServer`, per plan: MVC structure (unrequested)
